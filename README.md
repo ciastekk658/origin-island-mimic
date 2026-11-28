@@ -1,24 +1,24 @@
 # Origin Island Mimic
 
-Aplikacja odbija odtwarzanie z dowolnego odtwarzacza (Spotify, YT Music, ...)
-jako własną MediaSession + powiadomienie multimedialne, pod package name
-aplikacji z whitelisty Origin Island (domyślnie `com.apple.android.music`).
+This application mirrors playback from any media player (Spotify, YT Music, etc.) 
+by presenting it as its own `MediaSession` and media notification, using a package name 
+from the Origin Island whitelist (default: `com.apple.android.music`).
 
-## Zmiana package name
+## Changing the package name
 `gradle.properties` → `MIMIC_APP_ID=...`
-albo przy budowaniu: `gradle assembleDebug -PMIMIC_APP_ID=com.inna.aplikacja`
+or during the build process: `gradle assembleDebug -PMIMIC_APP_ID=com.other.app`
 
-## Budowanie
-Wymagania: JDK 17, Android SDK (platform 35, build-tools 35).
-- Android Studio: File → Open → ten folder → Build → Build APK(s)
-- Linia poleceń (jeśli masz `gradle` 8.9+): `gradle assembleDebug`
-  APK: `app/build/outputs/apk/debug/app-debug.apk`
-  (Android Studio sam wygeneruje gradle wrapper; w ZIP-ie go nie ma.)
+## Building
+Requirements: JDK 17, Android SDK (platform 35, build-tools 35).
+- Android Studio: File → Open → select this folder → Build → Build APK(s)
+- Command line (requires `gradle` 8.9+): `gradle assembleDebug`
+  APK location: `app/build/outputs/apk/debug/app-debug.apk`
+  (Android Studio will automatically generate the Gradle wrapper; it is not included in the ZIP file.)
 
-## Instalacja i konfiguracja
-1. Odinstaluj prawdziwe Apple Music (ten sam package name = konflikt).
-2. Zainstaluj APK.
-3. Android 13+: Ustawienia → Aplikacje → Origin Island Mimic → ⋮ → "Zezwól na ustawienia z ograniczeniami".
-4. W aplikacji: nadaj dostęp do powiadomień, zezwól na powiadomienia, ustaw baterię na "bez ograniczeń" + autostart.
-5. Włącz muzykę w Spotify itp. albo kliknij "Wyślij test wyspy".
-6. Jeśli wyspa się nie pokazuje: Ustawienia → "Cicha ścieżka audio".
+## Installation and configuration
+1. Uninstall the actual Apple Music app (the identical package name will cause a conflict).
+2. Install the APK.
+3. Android 13+: Settings → Apps → Origin Island Mimic → ⋮ → "Allow restricted settings".
+4. In the app: grant notification access, enable notifications, set battery usage to "unrestricted," and enable autostart.
+5. Start playing music in Spotify (or another app) or tap "Send Island Test".
+6. If the "island" does not appear: check Settings → "Silent audio path".
